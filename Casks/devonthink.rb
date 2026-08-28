@@ -27,8 +27,7 @@ cask "devonthink" do
   desc "Collect, organise, edit and annotate documents"
   homepage "https://www.devontechnologies.com/apps/devonthink"
 
-  auto_updates true
-  depends_on macos: ">= :mojave"
+  auto_updates false
 
   app "DEVONthink #{version.major}.app"
 
