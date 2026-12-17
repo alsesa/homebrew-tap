@@ -7,19 +7,23 @@
 # 命名说明：不叫 deepseek-harness，是为了不和 homebrew/cask 里的桌面版 cask 同名；
 # 也不叫 dsh，因为 homebrew-core 已有同名 formula（Dancer's shell，完全无关的软件）。
 class DshCli < Formula
-  desc "DeepSeek Harness CLI: profile launcher, plugin manager, web/headless/ACP entrypoints"
+  desc "DeepSeek Harness CLI: profile launcher, plugin manager, web/headless/ACP"
   homepage "https://github.com/deepseek-ai/deepseek-harness"
   url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.3.tgz"
+  version "0.3.0-rc.3"
   sha256 "1a2b525d5892a1a5c76558d15d1cc599b2dae3c4fe5266e27172c3d15ddc7b8d"
   license "MIT"
 
   # 版本钉死而不是跟 latest：本机（Mac mini）web profile 数据由 0.3.0-rc.3 写入，CLI 必须同版本，
   # 否则是降级读 session/storage。fix-token 插件的 engines.dsh 声明为 ^0.3.0-rc.1。
   # npm dist-tags：latest=0.3.0-rc.3 / next=0.3.0-rc.3 / alpha=0.3.0-alpha.1。
-  version "0.3.0-rc.3"
 
   depends_on "node" # 需要 ^24.22.3 || >=26.13.1；brew 的 node 26.x 满足
   depends_on "pnpm" => :recommended # 只有 `dsh plugin ...`（转发 pnpm）用到
+
+  # @deepseek-ai/libreoffice-kit 的预编译 .node 带 @rpath 安装名，头部没有额外填充，
+  # Homebrew 默认把 dylib ID 改写成绝对路径时会报 MachO::HeaderPadError；保留 @rpath 即可。
+  preserve_rpath
 
   # 构建期 npm 要从 registry 拉 ~668 个包；Homebrew 5 默认封锁构建期网络，必须显式声明。
   allow_network_access! :build
