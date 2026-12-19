@@ -1,10 +1,10 @@
 # Homebrew 本地 cask：SayAll 官方 macOS 发布包。
 # 上游：https://github.com/HD838A/remote-mic-app
 cask "sayall" do
-  version "1.9.21"
-  sha256 "7db1dbe7a6ab2cac7945d378263858afb74ee8c54997035fb48cf793e976b310"
+  version "2.0.22"
+  sha256 "74f8793e3761f2264da82a2e60eb9050c2968d257be885c75bf4ee59984613e9"
 
-  url "https://github.com/HD838A/remote-mic-app/releases/download/v#{version}/Remote-Mic-#{version}.zip"
+  url "https://github.com/HD838A/remote-mic-app/releases/download/v#{version}/SayAll-#{version}-561.zip"
   name "SayAll"
   desc "Turn a Bluetooth remote into a Mac wireless microphone"
   homepage "https://sayall.app/"
